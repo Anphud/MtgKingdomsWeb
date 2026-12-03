@@ -1,0 +1,224 @@
+* { box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%; /* stop iOS enlarging text in landscape */
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: "Open Sans", Arial, sans-serif;
+    margin: 0;
+    background-color: #F0F0F0;
+    color: #1f1f1f;
+    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px 0 8px;
+    min-height: 48px;
+    background: #512BD4;
+    color: #fff;
+    font-weight: 600;
+}
+
+.topbar .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: normal;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.container.text {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.container.text p { margin: 4px 0; }
+.container.text h2 { margin: 20px 0 6px; font-size: 20px; }
+
+h1 { font-size: 32px; margin: 0 0 10px; }
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+/* 16px+ font keeps iOS from zooming in when a field is focused */
+input[type="text"], select {
+    width: 300px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 8px;
+    text-align: center;
+    text-align-last: center; /* centres select text on iOS/Android */
+    font-size: 18px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+}
+
+input[type="text"] {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.hint {
+    color: #b00020;
+    margin: 0;
+    font-size: 14px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    min-height: 48px;
+    padding: 12px 24px;
+    background-color: #512BD4;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation; /* no double-tap zoom on quick taps */
+    user-select: none;
+}
+
+.button:active { background-color: #3d1fa3; }
+
+@media (hover: hover) {
+    .button:hover { background-color: #3d1fa3; }
+}
+
+.button:disabled {
+    background-color: #9e9e9e;
+    cursor: default;
+}
+
+/* Home page */
+body.home {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: url("images/eld_plains.jpg") center / cover no-repeat;
+}
+
+body.home h1 {
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.monarch {
+    height: clamp(120px, 40vh, 300px);
+    height: clamp(120px, 40svh, 300px);
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Active game */
+.horizontal-layout {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin-bottom: 25px;
+}
+
+.vertical-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.label-value { font-size: 32px; }
+
+.image-frame {
+    transition: transform 0.25s ease-in-out;
+}
+
+/* Keep the whole card on screen: header + codes + button take about 250px */
+.card-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(400px, 100%);
+    max-height: calc(100vh - 250px);
+    max-height: calc(100svh - 250px);
+    min-height: 260px;
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .container { padding: 20px 16px; }
+    .horizontal-layout { gap: 40px; margin-bottom: 15px; }
+    .game-view .input-group { margin-bottom: 15px; }
+}
+
+/* Phones in landscape: codes and button on the left, card on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+    .container { padding: 12px 20px; }
+    body.home .container { gap: 10px; }
+    body.home h1 { margin: 0; font-size: 26px; }
+    .monarch { height: 30vh; height: 30svh; }
+
+    .game-view {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+    }
+    .game-view .controls { display: flex; flex-direction: column; align-items: center; }
+    .game-view .input-group { margin-bottom: 0; }
+    .horizontal-layout { gap: 40px; }
+    .card-image {
+        min-height: 0;
+        max-height: calc(100vh - 72px);
+        max-height: calc(100svh - 72px);
+    }
+}
+
+/* Rules page */
+.rules {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    line-height: 1.5;
+}
+
+.rules h2 { font-size: 20px; }
+
+.rules table { border-collapse: collapse; }
+
+.rules th, .rules td {
+    border: 1px solid #bbb;
+    padding: 6px 12px;
+    text-align: left;
+}
+
+@media (max-width: 480px) {
+    .rules { padding: 12px 16px; }
+    .rules ul, .rules ol { padding-left: 20px; }
+    .rules th, .rules td { padding: 6px 8px; }
+}

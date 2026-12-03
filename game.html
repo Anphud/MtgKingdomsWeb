@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#512BD4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" href="images/monarch.png">
+    <link rel="apple-touch-icon" href="images/monarch.png">
+    <title>Active Game - MTG Kingdoms</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="gameCodeSystem.js"></script>
+    <script src="kingdomRoles.js"></script>
+</head>
+<body>
+    <header class="topbar"><a href="index.html" class="back">&larr; Home</a><span id="PageTitle">Active Game</span></header>
+    <main class="container">
+        <div id="GameView" class="game-view" hidden>
+            <div class="controls">
+            <div class="horizontal-layout">
+                <div class="vertical-layout">
+                    <span>Game Code</span>
+                    <span id="GameCodeLabel" class="label-value"></span>
+                </div>
+                <div class="vertical-layout">
+                    <span>Player Id</span>
+                    <span id="PlayerIndexLabel" class="label-value"></span>
+                </div>
+            </div>
+            <div class="input-group">
+                <button id="RevealRoleBtn" class="button">Reveal Role</button>
+            </div>
+            </div>
+            <div id="RoleImageFrame" class="image-frame">
+                <img id="RoleImage" src="images/card_back.jpg" alt="Hidden role card" class="card-image">
+            </div>
+        </div>
+        <div id="ErrorView" hidden>
+            <p>This game link is invalid.</p>
+            <a class="button" href="join.html">Join Game</a>
+        </div>
+    </main>
+    <script>
+        (function () {
+            const params = new URLSearchParams(location.search);
+            const code = (params.get("code") || "").toUpperCase();
+            const player = parseInt(params.get("player"), 10);
+
+            const numPlayers = GameCodeSystem.isValidCode(code) ? GameCodeSystem.parseGameCode(code) : 0;
+            if (!numPlayers || !(player >= 1 && player <= numPlayers)) {
+                document.getElementById("ErrorView").hidden = false;
+                return;
+            }
+
+            const roleImageSrc = new KingdomRoles(numPlayers).getRoleFromId(player);
+            new Image().src = roleImageSrc; // preload
+
+            const title = `Active Game (${numPlayers} Players)`;
+            document.title = `${title} - MTG Kingdoms`;
+            document.getElementById("PageTitle").textContent = title;
+            document.getElementById("GameCodeLabel").textContent = code;
+            document.getElementById("PlayerIndexLabel").textContent = player;
+            document.getElementById("GameView").hidden = false;
+
+            const frame = document.getElementById("RoleImageFrame");
+            const image = document.getElementById("RoleImage");
+            const button = document.getElementById("RevealRoleBtn");
+            let revealed = false;
+            let animating = false;
+
+            function scaleX(value) {
+                return new Promise(resolve => {
+                    frame.addEventListener("transitionend", resolve, { once: true });
+                    frame.style.transform = `scaleX(${value})`;
+                });
+            }
+
+            button.addEventListener("click", async () => {
+                if (animating) return;
+                animating = true;
+                await scaleX(0);
+                revealed = !revealed;
+                image.src = revealed ? roleImageSrc : "images/card_back.jpg";
+                image.alt = revealed ? "Your role card" : "Hidden role card";
+                button.textContent = `${revealed ? "Hide" : "Reveal"} Role`;
+                await scaleX(1);
+                animating = false;
+            });
+        })();
+    </script>
+</body>
+</html>

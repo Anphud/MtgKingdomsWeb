@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#512BD4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" href="images/monarch.png">
+    <link rel="apple-touch-icon" href="images/monarch.png">
+    <title>Join Game - MTG Kingdoms</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="gameCodeSystem.js"></script>
+</head>
+<body>
+    <header class="topbar"><a href="index.html" class="back">&larr; Back</a><span>Join Game</span></header>
+    <main class="container">
+        <form id="JoinForm">
+            <div class="input-group">
+                <label for="GameCodeInput">Game Code</label>
+                <input type="text" id="GameCodeInput" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter game code">
+                <p id="CodeHint" class="hint" hidden>Invalid game code</p>
+            </div>
+            <div class="input-group">
+                <label for="PlayerIdPicker">Player Id</label>
+                <select id="PlayerIdPicker" disabled>
+                    <option value="">Select player id</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <button type="submit" id="JoinGameBtn" class="button" disabled>Join Game</button>
+            </div>
+        </form>
+    </main>
+    <script>
+        const codeInput = document.getElementById("GameCodeInput");
+        const codeHint = document.getElementById("CodeHint");
+        const picker = document.getElementById("PlayerIdPicker");
+        const joinBtn = document.getElementById("JoinGameBtn");
+
+        function updatePicker() {
+            const code = codeInput.value.trim().toUpperCase();
+            const valid = GameCodeSystem.isValidCode(code);
+            codeHint.hidden = valid || code.length < GameCodeSystem.CodeLength;
+
+            const previous = picker.value;
+            picker.innerHTML = '<option value="">Select player id</option>';
+            picker.disabled = !valid;
+            if (valid) {
+                const numPlayers = GameCodeSystem.deobfuscateNumber(code);
+                for (let i = 2; i <= numPlayers; i++) {
+                    picker.add(new Option(String(i), String(i)));
+                }
+                picker.value = previous; // keep selection if still available
+            }
+            joinBtn.disabled = picker.disabled || picker.value === "";
+        }
+
+        codeInput.addEventListener("input", updatePicker);
+        picker.addEventListener("change", updatePicker);
+        document.getElementById("JoinForm").addEventListener("submit", e => {
+            e.preventDefault();
+            if (joinBtn.disabled) return;
+            const code = codeInput.value.trim().toUpperCase();
+            location.href = `game.html?code=${encodeURIComponent(code)}&player=${picker.value}`;
+        });
+        updatePicker();
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#512BD4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" href="images/monarch.png">
+    <link rel="apple-touch-icon" href="images/monarch.png">
+    <title>Create Game - MTG Kingdoms</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="gameCodeSystem.js"></script>
+</head>
+<body>
+    <header class="topbar"><a href="index.html" class="back">&larr; Back</a><span>Create Game</span></header>
+    <main class="container">
+        <h1>Game Settings</h1>
+        <form id="CreateForm" class="input-group">
+            <label for="NumberPicker">Number of Players</label>
+            <select id="NumberPicker">
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+            </select>
+            <button type="submit" class="button">Create Game Code</button>
+        </form>
+    </main>
+    <script>
+        document.getElementById("CreateForm").addEventListener("submit", e => {
+            e.preventDefault();
+            const numPlayers = parseInt(document.getElementById("NumberPicker").value, 10);
+            const code = GameCodeSystem.generateGameCode(numPlayers);
+            location.href = `game.html?code=${encodeURIComponent(code)}&player=1`;
+        });
+    </script>
+</body>
+</html>
