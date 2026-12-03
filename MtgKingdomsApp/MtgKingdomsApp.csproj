@@ -1,0 +1,125 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net6.0-android;net6.0-ios;net6.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net6.0-windows10.0.19041.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net6.0-tizen</TargetFrameworks> -->
+		<OutputType>Exe</OutputType>
+		<RootNamespace>MtgKingdomsApp</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!-- Display name -->
+		<ApplicationTitle>MtgKingdomsApp</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.mtgkingdomsapp</ApplicationId>
+		<ApplicationIdGuid>f7b9ffab-5ecf-4904-ad8e-c7619a4ab9d6</ApplicationIdGuid>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">14.2</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">14.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.svg" BaseSize="168,208" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiAsset Remove="Resources\Raw\AboutAssets.txt" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="Resources\Images\roles\assassin\assassin_1.png" />
+	  <None Remove="Resources\Images\roles\assassin\assassin_2.png" />
+	  <None Remove="Resources\Images\roles\assassin\assassin_3.png" />
+	  <None Remove="Resources\Images\roles\assassin\assassin_4.png" />
+	  <None Remove="Resources\Images\roles\assassin\assassin_5.png" />
+	  <None Remove="Resources\Images\roles\bandit\bandit_1.png" />
+	  <None Remove="Resources\Images\roles\bandit\bandit_2.png" />
+	  <None Remove="Resources\Images\roles\bandit\bandit_3.png" />
+	  <None Remove="Resources\Images\roles\bandit\bandit_4.png" />
+	  <None Remove="Resources\Images\roles\bandit\bandit_5.png" />
+	  <None Remove="Resources\Images\roles\king\king_1.png" />
+	  <None Remove="Resources\Images\roles\knight\knight_1.png" />
+	  <None Remove="Resources\Images\roles\knight\knight_2.png" />
+	  <None Remove="Resources\Images\roles\knight\knight_3.png" />
+	  <None Remove="Resources\Images\roles\knight\knight_4.png" />
+	  <None Remove="Resources\Images\roles\knight\knight_5.png" />
+	  <None Remove="Resources\Images\roles\renegade\renegade_1.png" />
+	  <None Remove="Resources\Images\roles\renegade\renegade_2.png" />
+	  <None Remove="Resources\Images\roles\renegade\renegade_3.png" />
+	  <None Remove="Resources\Images\roles\renegade\renegade_4.png" />
+	  <None Remove="Resources\Images\roles\renegade\renegade_5.png" />
+	  <None Remove="Resources\Raw\rules.html" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiImage Include="Resources\Images\roles\assassin\assassin_1.png" />
+	  <MauiImage Include="Resources\Images\roles\assassin\assassin_2.png" />
+	  <MauiImage Include="Resources\Images\roles\assassin\assassin_3.png" />
+	  <MauiImage Include="Resources\Images\roles\assassin\assassin_4.png" />
+	  <MauiImage Include="Resources\Images\roles\assassin\assassin_5.png" />
+	  <MauiImage Include="Resources\Images\roles\bandit\bandit_1.png" />
+	  <MauiImage Include="Resources\Images\roles\bandit\bandit_2.png" />
+	  <MauiImage Include="Resources\Images\roles\bandit\bandit_3.png" />
+	  <MauiImage Include="Resources\Images\roles\bandit\bandit_4.png" />
+	  <MauiImage Include="Resources\Images\roles\bandit\bandit_5.png" />
+	  <MauiImage Include="Resources\Images\roles\king\king_1.png" />
+	  <MauiImage Include="Resources\Images\roles\knight\knight_1.png" />
+	  <MauiImage Include="Resources\Images\roles\knight\knight_2.png" />
+	  <MauiImage Include="Resources\Images\roles\knight\knight_3.png" />
+	  <MauiImage Include="Resources\Images\roles\knight\knight_4.png" />
+	  <MauiImage Include="Resources\Images\roles\knight\knight_5.png" />
+	  <MauiImage Include="Resources\Images\roles\renegade\renegade_1.png" />
+	  <MauiImage Include="Resources\Images\roles\renegade\renegade_2.png" />
+	  <MauiImage Include="Resources\Images\roles\renegade\renegade_3.png" />
+	  <MauiImage Include="Resources\Images\roles\renegade\renegade_4.png" />
+	  <MauiImage Include="Resources\Images\roles\renegade\renegade_5.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="ActiveGamePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="CreateGamePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="InfoPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="JoinGamePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiAsset Update="Resources\Raw\rules.html">
+	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+	  </MauiAsset>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MtgKingdomsApp.MainPage" BackgroundColor="#F0F0F0">
+    <Grid>
+        <Image Source="eld_plains.jpg" Aspect="AspectFill"/>
+        <ScrollView>
+            <VerticalStackLayout
+            Spacing="15"
+            Padding="30,0"
+            VerticalOptions="Center">
+
+                <Label
+                Text="MTG Kingdoms App"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="32"
+                HorizontalOptions="Center" TextColor="#FFFFFF" />
+
+                <Image
+                Source="monarch.png"
+                HeightRequest="300"
+                HorizontalOptions="Center" />
+
+                <Button
+                x:Name="CreateGameBtn"
+                Text="Create Game"
+                Clicked="OnCreateGameBtnClicked"
+                HorizontalOptions="Center" />
+
+                <Button
+                x:Name="JoinGameBtn"
+                Text="Join Game"
+                Clicked="OnJoinGameBtnClicked"
+                HorizontalOptions="Center" />
+                    
+                <Button
+                x:Name="InfoBtn"
+                Text="Info"
+                Clicked="InfoBtn_Clicked"
+                HorizontalOptions="Center" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
