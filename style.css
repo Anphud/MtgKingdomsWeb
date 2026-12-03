@@ -138,7 +138,13 @@ body.home h1 {
     object-fit: contain;
 }
 
-/* Active game */
+/* Active game. Full width so the card's % sizing never depends on the
+   image's natural pixel size (the cause of the off-centre card). */
+.game-view {
+    align-self: stretch;
+    width: 100%;
+}
+
 .horizontal-layout {
     display: flex;
     justify-content: center;
@@ -154,19 +160,25 @@ body.home h1 {
 
 .label-value { font-size: 32px; }
 
+/* The frame gets an explicit width and the image fills it, so the card is
+   centred the same way in every browser whatever the image's pixel size.
+   Width = available height (viewport minus --card-reserve for header, codes and
+   button) times the card's aspect ratio, capped at 400px and the page width. */
 .image-frame {
+    --card-ratio: 0.715;
+    --card-reserve: 270px; /* header + codes + button + padding */
+    width: min(400px, 100%, max(186px, calc((100vh - var(--card-reserve)) * var(--card-ratio))));
+    width: min(400px, 100%, max(186px, calc((100svh - var(--card-reserve)) * var(--card-ratio))));
+    margin: 0 auto;
     transition: transform 0.25s ease-in-out;
 }
 
-/* Keep the whole card on screen: header + codes + button take about 250px */
 .card-image {
     display: block;
-    width: auto;
+    width: 100%;
     height: auto;
-    max-width: min(400px, 100%);
-    max-height: calc(100vh - 250px);
-    max-height: calc(100svh - 250px);
-    min-height: 260px;
+    aspect-ratio: 374 / 523;
+    object-fit: cover;
     border-radius: 12px;
 }
 
@@ -174,6 +186,7 @@ body.home h1 {
     .container { padding: 20px 16px; }
     .horizontal-layout { gap: 40px; margin-bottom: 15px; }
     .game-view .input-group { margin-bottom: 15px; }
+    .image-frame { --card-reserve: 250px; }
 }
 
 /* Phones in landscape: codes and button on the left, card on the right */
@@ -192,10 +205,10 @@ body.home h1 {
     .game-view .controls { display: flex; flex-direction: column; align-items: center; }
     .game-view .input-group { margin-bottom: 0; }
     .horizontal-layout { gap: 40px; }
-    .card-image {
-        min-height: 0;
-        max-height: calc(100vh - 72px);
-        max-height: calc(100svh - 72px);
+    .image-frame {
+        margin: 0;
+        width: min(400px, calc((100vh - 72px) * var(--card-ratio)));
+        width: min(400px, calc((100svh - 72px) * var(--card-ratio)));
     }
 }
 

@@ -26,7 +26,7 @@ class KingdomRoles {
     getRoleFromId(id) {
         const role = this.roles[id - 1];
         if (role === "King") {
-            return "images/roles/king/king_1.png";
+            return "images/roles/king/king_1.jpg";
         }
 
         // Exclude other numbers from same Role
@@ -34,6 +34,6 @@ class KingdomRoles {
         this.randomizeArray(validRoleIndexes);
         const occurrence = this.roles.slice(0, id).filter(r => r === role).length;
         const name = role.toLowerCase();
-        return `images/roles/${name}/${name}_${validRoleIndexes[occurrence]}.png`;
+        return `images/roles/${name}/${name}_${validRoleIndexes[occurrence]}.jpg`;
     }
 }
